@@ -193,18 +193,6 @@
       }
     }
   </style>
-<style id="lightGreenBg">
-    /* พื้นหลังหน้าจอสีเขียวอ่อน (ไม่มีผลกับใบเสร็จตอนพิมพ์) */
-    @media screen {
-      body, .fx-prevwrap { background: #dcfce7 !important; }
-      .beige-card, .fx-card, .fx-bar, #fxDup .box,
-      [class~="bg-white"], [class~="bg-white/90"], [class~="bg-white/80"],
-      [class~="bg-slate-50"], [class~="bg-slate-50/70"], [class~="bg-slate-50/60"], [class~="bg-slate-50/50"], [class~="bg-slate-50/40"],
-      [class~="bg-[#fffdf9]"], [class~="bg-[#fffdf8]/95"] { background-color: #f0fdf4 !important; }
-      [class~="bg-gradient-to-r"][class~="from-emerald-50"], [class~="bg-gradient-to-r"][class~="from-sky-50"], [class~="bg-gradient-to-r"][class~="from-violet-50"], [class~="bg-gradient-to-r"][class~="from-teal-50"] { background: #f0fdf4 !important; }
-      .beige-soft, [class~="bg-slate-100"], [class~="bg-[#f4efe4]"], [class~="bg-[#eae2d2]"] { background-color: #dcfce7 !important; }
-    }
-  </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -218,6 +206,10 @@
           <p class="text-xs text-slate-500 truncate">ระบบออกใบเสร็จรับเงิน (Receipt Generator)</p>
         </div>
       </div>
+
+      <button id="themeSwitch" type="button" role="switch" aria-label="สลับโทนมืด" title="สลับโทนสว่าง/มืด" class="no-print">
+        <span aria-hidden="true">☀️</span><span class="track"><span class="knob"></span></span><span aria-hidden="true">🌙</span>
+      </button>
 
       <!-- Mobile View Switcher -->
       <div class="flex lg:hidden bg-slate-100 p-1 rounded-lg shrink-0">
@@ -323,7 +315,7 @@
       <button type="button" class="fx-tab" data-fxtab="cashSale">ขายเงินสด</button>
       <button type="button" class="fx-tab" data-fxtab="creditNote">ใบลดหนี้</button>
       <a class="fx-tab fx-ext" href="https://ttor136.github.io/Khotd168-1/" target="_blank" rel="noopener noreferrer" title="เปิดหน้าเช็คชื่อ/การเงินในแท็บใหม่">เช็คชื่อ/การเงิน ↗</a>
-      <span class="fx-ver">v2.2</span>
+      <span class="fx-ver">v.2.3.1</span>
     </div>
   </div>
   <main id="fxRoot" class="no-print"></main>
@@ -4824,6 +4816,76 @@ function json_(obj) {
       input.dispatchEvent(new Event("change", { bubbles: true }));
     });
   });
+})();
+</script>
+<style id="navyTheme">
+@media screen {
+  :root { color-scheme: dark; }
+  body { background:#0a1030 !important; color:#e6ebf7 !important; }
+  header:not(.a4-sheet, .a4-sheet *) { background:linear-gradient(90deg,#16254f,#12336b,#16254f) !important; border-color:#2563ff !important; }
+  :is([class~="bg-emerald-50"], [class~="bg-sky-50"], [class~="bg-teal-50"], [class~="bg-violet-50"], [class~="bg-amber-50"], [class~="bg-rose-50"], [class~="bg-slate-50"], [class~="bg-emerald-100"], [class~="bg-sky-100"], [class~="bg-teal-100"], [class~="bg-violet-100"], [class~="bg-amber-100"], [class~="bg-rose-100"], [class~="bg-slate-100"], [class~="bg-white"], [class~="bg-[#fffdf9]"], [class~="bg-[#fffdf8]/95"], [class~="bg-[#f4efe4]"], [class~="bg-[#eae2d2]"], [class~="bg-white/90"], [class~="bg-white/80"], [class~="bg-slate-200"], [class~="bg-sky-200"]):not(.a4-sheet, .a4-sheet *), :is([class^="bg-emerald-50/"], [class*=" bg-emerald-50/"], [class^="bg-sky-50/"], [class*=" bg-sky-50/"], [class^="bg-teal-50/"], [class*=" bg-teal-50/"], [class^="bg-violet-50/"], [class*=" bg-violet-50/"], [class^="bg-amber-50/"], [class*=" bg-amber-50/"], [class^="bg-rose-50/"], [class*=" bg-rose-50/"], [class^="bg-slate-50/"], [class*=" bg-slate-50/"]):not(.a4-sheet, .a4-sheet *), .beige-card { background-color:#111a38 !important; }
+  .beige-soft { background-color:#16224a !important; }
+  [class*="bg-gradient"]:not(.a4-sheet, .a4-sheet *) { background:#16224a !important; }
+  :is([class~="bg-emerald-500"], [class~="bg-emerald-600"], [class~="bg-emerald-700"], [class~="bg-emerald-800"], [class~="bg-sky-500"], [class~="bg-sky-600"], [class~="bg-sky-700"], [class~="bg-sky-800"], [class~="bg-teal-500"], [class~="bg-teal-600"], [class~="bg-teal-700"], [class~="bg-teal-800"], [class~="bg-violet-500"], [class~="bg-violet-600"], [class~="bg-violet-700"], [class~="bg-violet-800"]):not(.a4-sheet, .a4-sheet *) { background-color:#2563ff !important; color:#fff !important; }
+  :is([class^="text-slate-6"], [class*=" text-slate-6"], [class^="text-slate-7"], [class*=" text-slate-7"], [class^="text-slate-8"], [class*=" text-slate-8"], [class^="text-slate-9"], [class*=" text-slate-9"], [class^="text-emerald-7"], [class*=" text-emerald-7"], [class^="text-emerald-8"], [class*=" text-emerald-8"], [class^="text-emerald-9"], [class*=" text-emerald-9"], [class^="text-sky-7"], [class*=" text-sky-7"], [class^="text-sky-8"], [class*=" text-sky-8"], [class^="text-sky-9"], [class*=" text-sky-9"], [class^="text-teal-7"], [class*=" text-teal-7"], [class^="text-teal-8"], [class*=" text-teal-8"], [class^="text-teal-9"], [class*=" text-teal-9"], [class^="text-violet-7"], [class*=" text-violet-7"], [class^="text-violet-8"], [class*=" text-violet-8"], [class^="text-violet-9"], [class*=" text-violet-9"]):not(.a4-sheet, .a4-sheet *) { color:#e6ebf7 !important; }
+  :is([class^="text-slate-4"], [class*=" text-slate-4"], [class^="text-slate-5"], [class*=" text-slate-5"]):not(.a4-sheet, .a4-sheet *) { color:#9aa7c7 !important; }
+  :is([class^="text-emerald-6"], [class*=" text-emerald-6"], [class^="text-sky-6"], [class*=" text-sky-6"], [class^="text-teal-6"], [class*=" text-teal-6"]):not(.a4-sheet, .a4-sheet *) { color:#32d9ff !important; }
+  :is([class^="text-amber-"], [class*=" text-amber-"]):not(.a4-sheet, .a4-sheet *) { color:#fac54b !important; }
+  :is([class^="text-rose-"], [class*=" text-rose-"]):not(.a4-sheet, .a4-sheet *) { color:#ff6b8d !important; }
+  :is([class^="border-slate-"], [class*=" border-slate-"], [class^="border-emerald-"], [class*=" border-emerald-"], [class^="border-sky-"], [class*=" border-sky-"], [class^="border-teal-"], [class*=" border-teal-"], [class^="border-violet-"], [class*=" border-violet-"], [class^="border-amber-"], [class*=" border-amber-"], [class^="border-[#"], [class*=" border-[#"]):not(.a4-sheet, .a4-sheet *) { border-color:#2a3a6b !important; }
+  input:not(.a4-sheet, .a4-sheet *):not([type=checkbox],[type=radio]), select:not(.a4-sheet, .a4-sheet *), textarea:not(.a4-sheet, .a4-sheet *), .fx-in { background:#0d1533 !important; color:#e6ebf7 !important; border-color:#2a3a6b !important; }
+  input::placeholder, textarea::placeholder { color:#7887ab !important; }
+  .fx-bar { background:#111a38 !important; border-color:#2563ff !important; }
+  .fx-tab, .fx-btn { background:#16224a !important; color:#e6ebf7 !important; border-color:#2a3a6b !important; }
+  .fx-tab.on, .fx-btn.pri { background:#2563ff !important; border-color:#2563ff !important; color:#fff !important; }
+  .fx-btn.del { color:#ff6b8d !important; }
+  #fxRoot { color:#e6ebf7 !important; }
+  .fx-card, #fxDup .box { background:#111a38 !important; border-color:#2a3a6b !important; --ti:#fff; --su:#9aa7c7; --hd:#16224a; --c:#2563ff; }
+  .fx-chead { background:#16224a !important; border-color:#2a3a6b !important; }
+  .fx-brand, .fx-brand b, .fx-l, .fx-keys, .fx-item.hd, #fxDup .sub { color:#aab6d6 !important; }
+  .fx-chead h3 { color:#fff !important; } .fx-chead p { color:#9aa7c7 !important; }
+  .fx-tot { background:#16224a !important; border-color:#2a3a6b !important; color:#e6ebf7 !important; }
+  .fx-tot b { color:#32d9ff !important; }
+  .fx-hist td, .fx-hist th { border-color:#2a3a6b !important; }
+  .fx-hist th, #fxDup h4 { color:#fac54b !important; }
+  #fxDup .rec { background:#16224a !important; border-color:#fac54b !important; }
+  .fx-prevwrap { background:#070c24 !important; border-color:#2a3a6b !important; }
+}
+</style>
+<style id="lightGreenBg">
+    /* พื้นหลังหน้าจอสีเขียวอ่อน (ไม่มีผลกับใบเสร็จตอนพิมพ์) */
+    @media screen {
+      body, .fx-prevwrap { background: #dcfce7 !important; }
+      .beige-card, .fx-card, .fx-bar, #fxDup .box,
+      [class~="bg-white"], [class~="bg-white/90"], [class~="bg-white/80"],
+      [class~="bg-slate-50"], [class~="bg-slate-50/70"], [class~="bg-slate-50/60"], [class~="bg-slate-50/50"], [class~="bg-slate-50/40"],
+      [class~="bg-[#fffdf9]"], [class~="bg-[#fffdf8]/95"] { background-color: #f0fdf4 !important; }
+      [class~="bg-gradient-to-r"][class~="from-emerald-50"], [class~="bg-gradient-to-r"][class~="from-sky-50"], [class~="bg-gradient-to-r"][class~="from-violet-50"], [class~="bg-gradient-to-r"][class~="from-teal-50"] { background: #f0fdf4 !important; }
+      .beige-soft, [class~="bg-slate-100"], [class~="bg-[#f4efe4]"], [class~="bg-[#eae2d2]"] { background-color: #dcfce7 !important; }
+    }
+  </style>
+<style>
+  #themeSwitch { display:flex; align-items:center; gap:4px; margin-left:auto; flex-shrink:0; font-size:12px; cursor:pointer; background:none; border:0; padding:4px; }
+  #themeSwitch .track { position:relative; width:34px; height:18px; border-radius:9px; background:#9ca3af; transition:background .2s; }
+  #themeSwitch .knob { position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:#fff; transition:left .2s; }
+  #themeSwitch[aria-checked="true"] .track { background:#2563ff; }
+  #themeSwitch[aria-checked="true"] .knob { left:18px; }
+  @media print { #themeSwitch { display:none !important; } }
+</style>
+<script>
+(function () {
+  var sw = document.getElementById('themeSwitch'), dark = true;
+  try { dark = localStorage.getItem('receiptTheme') !== 'light'; } catch (e) {}
+  function apply() {
+    document.getElementById('navyTheme').disabled = !dark;
+    document.getElementById('lightGreenBg').disabled = dark;
+    sw.setAttribute('aria-checked', String(dark));
+  }
+  sw.addEventListener('click', function () {
+    dark = !dark; apply();
+    try { localStorage.setItem('receiptTheme', dark ? 'dark' : 'light'); } catch (e) {}
+  });
+  apply();
 })();
 </script>
 </body>
